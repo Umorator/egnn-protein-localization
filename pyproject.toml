@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egnn-loc"
+version = "0.1.0"
+description = "E(n)-Equivariant GNN benchmark for protein subcellular localization from AlphaFold structures"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy==1.26.4",
+    "scipy==1.14.1",
+    "pandas",
+    "scikit-learn==1.5.2",
+    "torch",
+    "torch_geometric",
+    "fair-esm",
+    "biotite",
+    "mlflow",
+    "pyyaml",
+    "joblib",
+    "matplotlib",
+    "seaborn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter", "nbformat", "nbclient"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,11 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+data/
+embeddings/
+graphs/
+mlruns/
+results/
+*.pt
+*.npz
+checkpoints/

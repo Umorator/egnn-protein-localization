@@ -1,0 +1,59 @@
+# Paths. project1_root points at a local checkout of
+# https://github.com/Umorator/3D-protein-feature-extractor with its
+# data/ and results_survey/ artifacts present (see README "Data foundation").
+project1_root: ../secretome3d
+data_dir: data
+embeddings_dir: embeddings
+graphs_dir: graphs
+results_dir: results
+
+dataset:
+  hosts: [bsubtilis, ecoli, scerevisiae]
+  classes: [secreted, membrane, cytoplasmic]
+
+splits:
+  # CD-HIT-like greedy clustering: 3-mer containment >= threshold approximates
+  # >= ~30% sequence identity; clusters are assigned to splits as a unit.
+  kmer: 3
+  containment_threshold: 0.4
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+  seed: 42
+
+esm2:
+  model: esm2_t6_8M_UR50D
+  layer: 6            # final layer of the 6-layer model
+  max_context: 1022   # 1024 minus BOS/EOS
+  window_overlap: 128 # overlapping windows averaged for longer proteins
+  batch_tokens: 4096
+
+graphs:
+  # three construction strategies compared in the benchmark
+  variants:
+    - { name: radius8,  type: radius, cutoff: 8.0 }
+    - { name: radius10, type: radius, cutoff: 10.0 }
+    - { name: knn10,    type: knn,    k: 10 }
+  backbone_edges: true   # add sequential i-(i+1) edges
+  rbf_centers: 16        # radial basis functions between 0 and 25 A
+  rbf_max: 25.0
+
+node_features:
+  esm2_dim: 320
+  physchem_dim: 8
+  use_plddt: true
+
+model:
+  hidden_dim: 128
+  n_layers: 4
+  dropout: 0.2
+  pooling: mean          # mean | max | attention
+  update_coords: false   # keep AlphaFold coordinates fixed (ablatable)
+
+training:
+  epochs: 60
+  batch_size: 32
+  lr: 0.001
+  weight_decay: 0.0001
+  seeds: [42, 7, 123]
+  class_weight: true
