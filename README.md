@@ -119,11 +119,11 @@ tracked experiment: `mlruns/` (MLflow).
 
 | Variant | Seeds | Test acc |
 |---|---|---|
-| pooling: attention | 3 | ATT-POOL |
+| pooling: attention | 3 | 0.895 ± 0.005 |
 | pooling: max | 3 | 0.880 ± 0.017 |
 | pooling: mean (default) | 3 | 0.859 ± 0.019 |
-| ablation A + attention pooling | 3 | ATT-A |
-| ablation B + attention pooling | 3 | ATT-B |
+| ablation A + attention pooling | 3 | 0.887 ± 0.008 |
+| ablation B + attention pooling | 3 | 0.886 ± 0.009 |
 | layers: 6 | 1 | 0.873 |
 | layers: 2 | 1 | 0.854 |
 | hidden dim: 64 | 1 | 0.854 |
@@ -138,13 +138,16 @@ tracked experiment: `mlruns/` (MLflow).
    splits.
 2. **Explicit 3D geometry adds no significant gain on this task.**
    Adding EGNN message passing on top of ESM-2+physicochemical features
-   (B → C) changes accuracy by ~0.001 with mean pooling, and pLDDT (D) is
-   neutral. The strongest single model is the ESM-2-only MLP — geometric
-   inductive bias does not replace what the protein language model already
-   encodes. We report this negative result deliberately: we do not claim
-   the EGNN is better, because the data does not support that claim.
-3. **Pooling matters more than geometry.** Attention pooling lifts the
-   same architecture from 0.859 to 0.895; max pooling reaches 0.880.
+   (B → C) changes accuracy by ~0.001 with mean pooling (0.858 → 0.859)
+   and by ~0.009 with attention pooling (0.886 → 0.895) — within seed
+   noise. pLDDT (D) is neutral. Geometric inductive bias does not replace
+   what the protein language model already encodes. We report this
+   negative result deliberately: we do not claim the EGNN is better,
+   because the data does not support that claim.
+3. **Pooling matters more than geometry.** Switching from mean to
+   attention pooling lifts the ESM-2 MLP from 0.869 to 0.887 and the full
+   EGNN from 0.859 to 0.895 — the largest single gain in the study, and
+   it is orthogonal to the geometric layers.
 4. **The model rediscovers known biology.** Gradient×Input attribution on
    correctly classified secreted proteins concentrates on the N-terminal
    ~30 residues: 61% of the top-20 attributed residues lie in the signal
