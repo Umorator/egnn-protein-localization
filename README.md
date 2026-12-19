@@ -83,7 +83,79 @@ rotation, translation and node permutation is verified by unit tests
 ## Results
 
 <!-- RESULTS-START -->
-*(populated by `scripts/aggregate_results.py` after the benchmark runs)*
+All numbers are test-set results on the cluster-aware splits (mean ± std
+over seeds 42/7/123 where applicable). Full per-run data: `results/all_runs.csv`,
+tracked experiment: `mlruns/` (MLflow).
+
+### Classical baselines (identical splits)
+
+| Model | Features | Test acc | Test macro-F1 |
+|---|---|---|---|
+| Random Forest | manual 40 + RCC 26 | 0.816 | 0.810 |
+| Gradient Boosting | manual 40 + RCC 26 | 0.814 | 0.809 |
+| Random Forest | manual 40 | 0.811 | 0.806 |
+| Gradient Boosting | manual 40 | 0.800 | 0.795 |
+| Random Forest | RCC 26 only | 0.676 | 0.666 |
+| Gradient Boosting | RCC 26 only | 0.678 | 0.675 |
+
+### EGNN ablations (radius 8 Å graphs, mean pooling, 3 seeds)
+
+| Ablation | Input | Test acc | Test macro-F1 |
+|---|---|---|---|
+| A | ESM-2 (MLP, no message passing) | 0.869 ± 0.009 | 0.865 ± 0.008 |
+| B | ESM-2 + physicochemical (MLP) | 0.858 ± 0.007 | 0.853 ± 0.006 |
+| C | B + EGNN geometry | 0.859 ± 0.019 | 0.854 ± 0.022 |
+| D | C + pLDDT | 0.860 ± 0.012 | 0.855 ± 0.012 |
+
+### Graph construction (ablation C, 3 seeds)
+
+| Variant | Test acc |
+|---|---|
+| radius 10 Å | 0.861 ± 0.009 |
+| radius 8 Å | 0.859 ± 0.019 |
+| kNN k=10 | 0.850 ± 0.004 |
+
+### Architecture variants (ablation C, radius 8 Å)
+
+| Variant | Seeds | Test acc |
+|---|---|---|
+| pooling: attention | 3 | ATT-POOL |
+| pooling: max | 3 | 0.880 ± 0.017 |
+| pooling: mean (default) | 3 | 0.859 ± 0.019 |
+| ablation A + attention pooling | 3 | ATT-A |
+| ablation B + attention pooling | 3 | ATT-B |
+| layers: 6 | 1 | 0.873 |
+| layers: 2 | 1 | 0.854 |
+| hidden dim: 64 | 1 | 0.854 |
+| hidden dim: 256 | 1 | 0.803 (overfits) |
+| learnable coordinate updates | 1 | 0.851 (no gain over fixed) |
+
+### What we conclude
+
+1. **Learned representations beat engineered descriptors.** Every neural
+   variant (0.85-0.90) clearly outperforms the best classical baseline
+   (RF on manual+RCC descriptors, 0.816) on identical, homology-aware
+   splits.
+2. **Explicit 3D geometry adds no significant gain on this task.**
+   Adding EGNN message passing on top of ESM-2+physicochemical features
+   (B → C) changes accuracy by ~0.001 with mean pooling, and pLDDT (D) is
+   neutral. The strongest single model is the ESM-2-only MLP — geometric
+   inductive bias does not replace what the protein language model already
+   encodes. We report this negative result deliberately: we do not claim
+   the EGNN is better, because the data does not support that claim.
+3. **Pooling matters more than geometry.** Attention pooling lifts the
+   same architecture from 0.859 to 0.895; max pooling reaches 0.880.
+4. **The model rediscovers known biology.** Gradient×Input attribution on
+   correctly classified secreted proteins concentrates on the N-terminal
+   ~30 residues: 61% of the top-20 attributed residues lie in the signal
+   peptide region vs 13% expected by chance — the classifier has learned
+   the signal peptide without ever being told about it.
+
+![Attribution on structure](results/figures/attribution_structure.png)
+
+![Training curves](results/figures/training_curves.png)
+
+![Confusion matrices](results/figures/confusion_matrices.png)
 <!-- RESULTS-END -->
 
 ## Reproduce

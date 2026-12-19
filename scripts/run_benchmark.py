@@ -39,9 +39,14 @@ def main() -> None:
     for v, seed in itertools.product(variants, seeds):
         jobs.append(dict(variant=v, ablation="C", seed=seed,
                          run_name=f"egnn_{v}_C_s{seed}"))
-    # architecture variants (radius8, ablation C, single seed -- CPU budget)
+    # no-geometry counterparts under attention pooling (isolates the
+    # geometry effect at the best pooling setting)
+    for ab, seed in itertools.product("AB", seeds):
+        jobs.append(dict(variant="radius8", ablation=ab, seed=seed, pooling="attention",
+                         run_name=f"egnn_radius8_{ab}_pool-attention_s{seed}"))
+    # architecture variants (radius8, ablation C)
     arch_seeds = seeds[:1]
-    for pooling, seed in itertools.product(["max", "attention"], arch_seeds):
+    for pooling, seed in itertools.product(["max", "attention"], seeds):  # all seeds: key finding
         jobs.append(dict(variant="radius8", ablation="C", seed=seed, pooling=pooling,
                          run_name=f"egnn_radius8_C_pool-{pooling}_s{seed}"))
     for nl, seed in itertools.product([2, 6], arch_seeds):
