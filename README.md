@@ -97,6 +97,10 @@ tracked experiment: `mlruns/` (MLflow).
 | Gradient Boosting | manual 40 | 0.800 | 0.795 |
 | Random Forest | RCC 26 only | 0.676 | 0.666 |
 | Gradient Boosting | RCC 26 only | 0.678 | 0.675 |
+| Random Forest | **ESM-2 pooled (320)** | 0.849 | 0.845 |
+| Gradient Boosting | ESM-2 pooled (320) | 0.832 | 0.827 |
+| Random Forest | ESM-2 pooled + physchem | 0.843 | 0.838 |
+| Gradient Boosting | ESM-2 pooled + physchem | 0.841 | 0.834 |
 
 ### EGNN ablations (radius 8 Å graphs, mean pooling, 3 seeds)
 
@@ -132,10 +136,13 @@ tracked experiment: `mlruns/` (MLflow).
 
 ### What we conclude
 
-1. **Learned representations beat engineered descriptors.** Every neural
-   variant (0.85-0.90) clearly outperforms the best classical baseline
-   (RF on manual+RCC descriptors, 0.816) on identical, homology-aware
-   splits.
+1. **Learned representations beat engineered descriptors — regardless of
+   classifier.** Holding the classifier fixed (Random Forest), swapping
+   engineered descriptors for mean-pooled ESM-2 features lifts accuracy
+   from 0.816 to 0.849. Every neural variant (0.85-0.90) outperforms the
+   best classical baseline on identical, homology-aware splits. The gain
+   decomposes as: features 0.816 → 0.849 (same RF), model class
+   0.849 → 0.869 (MLP) → 0.895 (EGNN + attention pooling).
 2. **Explicit 3D geometry adds no significant gain on this task.**
    Adding EGNN message passing on top of ESM-2+physicochemical features
    (B → C) changes accuracy by ~0.001 with mean pooling (0.858 → 0.859)
