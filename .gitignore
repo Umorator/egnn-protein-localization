@@ -6,6 +6,12 @@ embeddings/
 graphs/
 mlruns/
 results/
+# but keep the published artifacts (tables, figures, metrics)
+!results/figures/
+!results/attribution/
+!results/egnn/*_metrics.json
+!results/baselines/*_metrics.json
+!results/*.csv
 *.pt
 *.npz
 checkpoints/
