@@ -1,0 +1,4 @@
+variant,test_acc_mean,test_acc_std,test_f1_mean,test_f1_std,n
+knn10,0.8495,0.0041,0.8446,0.0048,3
+radius10,0.8613,0.0087,0.8568,0.0096,3
+radius8,0.8586,0.0192,0.8541,0.0222,3

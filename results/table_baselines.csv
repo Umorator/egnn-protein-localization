@@ -1,0 +1,7 @@
+run,test_accuracy,test_macro_f1
+gbc_manual+rcc,0.8135,0.8086
+gbc_manual,0.8,0.7947
+gbc_rcc,0.6784,0.6754
+rf_manual+rcc,0.8162,0.8101
+rf_manual,0.8108,0.806
+rf_rcc,0.6757,0.6662

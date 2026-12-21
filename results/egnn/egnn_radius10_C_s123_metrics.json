@@ -1,0 +1,85 @@
+{
+  "params": {
+    "variant": "radius10",
+    "ablation": "C",
+    "seed": 123,
+    "hidden_dim": 128,
+    "n_layers": 4,
+    "pooling": "mean",
+    "update_coords": false,
+    "use_esm2": true,
+    "use_pc": true,
+    "use_plddt": false
+  },
+  "val": {
+    "accuracy": 0.8402203856749312,
+    "macro_f1": 0.8340067932681084,
+    "weighted_f1": 0.836940299116012,
+    "per_class_precision": {
+      "secreted": 0.7912,
+      "membrane": 0.9691,
+      "cytoplasmic": 0.7943
+    },
+    "per_class_recall": {
+      "secreted": 0.8471,
+      "membrane": 0.6912,
+      "cytoplasmic": 0.9789
+    },
+    "confusion_matrix": [
+      [
+        72,
+        3,
+        10
+      ],
+      [
+        16,
+        94,
+        26
+      ],
+      [
+        3,
+        0,
+        139
+      ]
+    ],
+    "roc_auc_ovr": 0.9369394673003032,
+    "pr_auc_ovr": 0.8953918499434762
+  },
+  "test": {
+    "accuracy": 0.8513513513513513,
+    "macro_f1": 0.8457594710905969,
+    "weighted_f1": 0.8480333946227986,
+    "per_class_precision": {
+      "secreted": 0.781,
+      "membrane": 0.951,
+      "cytoplasmic": 0.8344
+    },
+    "per_class_recall": {
+      "secreted": 0.8817,
+      "membrane": 0.7029,
+      "cytoplasmic": 0.9784
+    },
+    "confusion_matrix": [
+      [
+        82,
+        4,
+        7
+      ],
+      [
+        21,
+        97,
+        20
+      ],
+      [
+        2,
+        1,
+        136
+      ]
+    ],
+    "roc_auc_ovr": 0.9497273950688351,
+    "pr_auc_ovr": 0.91413041426497
+  },
+  "n_train": 1766,
+  "n_val": 363,
+  "n_test": 370
+}
